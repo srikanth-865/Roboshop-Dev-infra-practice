@@ -1,17 +1,18 @@
 variable "project"{
-    default ="Roboshop1"
+    default ="roboshop"
 }
 
 variable "environment"{
-    default ="Dev"
+    default ="dev"
 }
 variable "zone_id"{
-    default = "Z0127358DAMWNM9GTWB4"
+    default = "Z08919733V8HAU8734EID"
 }
 variable "domain_name"{
     default = "srikanth865.online"
 }
 
+#we are giving in prompt
 variable "Mysql-password"{
     type = string
 }

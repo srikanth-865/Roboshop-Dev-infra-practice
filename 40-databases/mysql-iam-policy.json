@@ -5,7 +5,7 @@
             "Sid": "VisualEditor0",
             "Effect": "Allow",
             "Action": "ssm:GetParameter",
-            "Resource": "arn:aws:ssm:us-east-1:349627593718:parameter/Roboshop1/Dev/mysql-root-password"
+            "Resource": "arn:aws:ssm:us-east-1:649695269406:parameter/roboshop/dev/mysql-root-password"
         },
         {
             "Sid": "VisualEditor1",

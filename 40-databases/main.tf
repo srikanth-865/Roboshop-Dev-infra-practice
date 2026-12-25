@@ -1,8 +1,8 @@
 resource "aws_instance" "mongodb" {
   ami           = local.ami_id
   instance_type = "t3.micro"
-  subnet_id     = local.database_subnet_id
-  vpc_security_group_ids      = [local.mongodb_sg_id]
+  subnet_id     = local.database_subnet_id  # we put in database subnet
+  vpc_security_group_ids      = [local.mongodb_sg_id]  #attaching mongodb security group
 
   tags = merge(
     local.common_tags,
@@ -13,16 +13,17 @@ resource "aws_instance" "mongodb" {
 }
 
 resource "terraform_data" "mongodb" {
-  # Re-run if the instance ID or IP changes
+  # Re-run if the instance ID or IP changes we use terraform_data it will re-run script
   triggers_replace =  [
     aws_instance.mongodb.id,
   ]
   
+  #it take ip and connect to mongodb server  run the ansible playbook 
   connection {
     type        = "ssh"
     user        = "ec2-user"
-    password = "DevOps321"
-    host        = aws_instance.mongodb.private_ip
+    password    =   "DevOps321"
+    host        = aws_instance.mongodb.private_ip  #whatevr created mongodb provate ip attaching here
   }
 
 # 2. Copy a single local file to a remote destination
@@ -30,6 +31,7 @@ resource "terraform_data" "mongodb" {
     source      = "script.sh"
     destination = "/tmp/script.sh"
   }
+
   provisioner "remote-exec" {
     inline = [
        "chmod +x /tmp/script.sh",

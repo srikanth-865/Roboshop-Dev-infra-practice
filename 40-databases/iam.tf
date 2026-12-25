@@ -1,3 +1,4 @@
+#its for getting mysql password from SSM parameter store we give role and policy
 resource "aws_iam_role" "mysql" {
   name = "${local.common_name}-mysql-root-password"
 
@@ -9,7 +10,7 @@ resource "aws_iam_role" "mysql" {
         Effect = "Allow"
         Sid    = ""
         Principal = {
-          Service = "ec2.amazonaws.com"
+          Service = "ec2.amazonaws.com"  #for ec2 instance we create role
         }
       },
     ]
@@ -33,6 +34,7 @@ resource "aws_iam_role" "mysql" {
   policy =   file("mysql-iam-policy.json")
   }
 
+#policy attaching to role
 resource "aws_iam_policy_attachment" "mysql" {
   name = "${local.common_name}-mysql"
   roles      = [aws_iam_role.mysql.name]
