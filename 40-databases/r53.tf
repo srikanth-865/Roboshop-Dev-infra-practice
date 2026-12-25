@@ -1,4 +1,4 @@
-resource "aws_route53_record" "mongodb" {
+/* resource "aws_route53_record" "mongodb" {
   zone_id = var.zone_id
   name    = "mongodb-${var.environment}.${var.domain_name}"  
   type    = "A"
@@ -22,7 +22,7 @@ resource "aws_route53_record" "rabbitmq" {
   ttl     = 1
   records = [aws_instance.rabbitmq.private_ip]
 }
-
+ */
 resource "aws_route53_record" "mysql" {
   zone_id = var.zone_id
   name    = "mysql-${var.environment}.${var.domain_name}"  
