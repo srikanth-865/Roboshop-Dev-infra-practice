@@ -1,6 +1,6 @@
 variable"project"{
-    default = "Roboshop1"
+    default = "roboshop"
 }
 variable "environment"{
-    default = "Dev"
+    default = "dev"
 }

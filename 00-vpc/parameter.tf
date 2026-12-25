@@ -1,5 +1,5 @@
 resource "aws_ssm_parameter" "vpc_id" {
-  name  = "/${var.project}/${var.environment}/vpc_id"
+  name  = "/${var.project}/${var.environment}/vpc_id"   #roboshop/dev/vpc_id it store like these
   type  = "String"
   value = module.vpc.vpc_id
 }
@@ -7,7 +7,7 @@ resource "aws_ssm_parameter" "vpc_id" {
 resource "aws_ssm_parameter" "public_subnet_ids" {
   name  = "/${var.project}/${var.environment}/public_subnet_ids" 
   type  = "String"
-  value = join(",",module.vpc.public_subnet_ids) #by join function we can convert list to string
+  value = join(",",module.vpc.public_subnet_ids) #by join function we can convert list to string ,AS SSM parameters store as l=in string format
   overwrite = true
 }
 resource "aws_ssm_parameter" "private_subnet_ids" {
